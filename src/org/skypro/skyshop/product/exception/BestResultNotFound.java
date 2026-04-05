@@ -1,4 +1,4 @@
-package org.skypro.skyshop.product;
+package org.skypro.skyshop.product.exception;
 
 public class BestResultNotFound extends Exception {
   public BestResultNotFound(String search) {

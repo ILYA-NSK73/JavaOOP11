@@ -1,4 +1,6 @@
-package org.skypro.skyshop.product;
+package org.skypro.skyshop.product.article;
+
+import org.skypro.skyshop.product.seacrh.Searchable;
 
 public final class Article implements Searchable {
 

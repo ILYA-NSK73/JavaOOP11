@@ -1,12 +1,14 @@
 package org.skypro.skyshop;
-import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.SimpleProduct;
-import org.skypro.skyshop.product.*;
-import java.lang.reflect.Array;
+import org.skypro.skyshop.product.article.Article;
+import org.skypro.skyshop.product.exception.BestResultNotFound;
+import org.skypro.skyshop.product.seacrh.SearchEngine;
+import org.skypro.skyshop.product.seacrh.Searchable;
 import java.util.Arrays;
+import java.util.List;
 
 public class App {
     public static void main(String[] args) {
@@ -90,15 +92,41 @@ public class App {
         basket.addProduct(cherry);
         basket.addProduct(cheese);
         basket.addProduct(tea);
+        basket.addProduct(new SimpleProduct("Яблоко" , 40));
 
         System.out.println("Содержимое корзины");
         basket.printBasket();
+
+        System.out.println("Удаляем продукт с именем \"Яблоко\" :");
+        List<Product> removedApples = basket.removeByName("Яблоко");
+
+        System.out.println("Удалённые продукты: ");
+        for (Product p : removedApples) {
+            System.out.println(p);
+        }
+
+        System.out.println("Содержимое корзины после удаления \"Яблоко\" : ");
+        basket.printBasket();
+
+        System.out.println("Удаляем продукт с именем \"Кофе\"  : ");
+        List<Product> removedCoffee = basket.removeByName("Кофе");
+        if (removedCoffee.isEmpty()) {
+            System.out.println("Список пуст");
+        } else {
+            for (Product p : removedCoffee) {
+                System.out.println(p);
+            }
+        }
+
+        System.out.println("Содержимое корзины после удаления \"Кофе\" : ");
+        basket.printBasket();
+
 
         Article article1 = new Article("Яблоки - ", "Привезены прямо с Юга России");
         Article article2 = new Article("Наше молоко - ", " всегда свежее и вкусное! ");
         Article article3 = new Article("Наши Вишни - ", " Привезены прямо с Эквадора");
 
-        SearchEngine engine = new SearchEngine(20);
+        SearchEngine engine = new SearchEngine();
         engine.add(apple);
         engine.add(milk);
         engine.add(cherry);
@@ -110,24 +138,43 @@ public class App {
         engine.add(article3);
 
         System.out.println("Поиск по строке фрукты : " );
-        Searchable[] result1 = engine.search("Фрукты");
-        System.out.println(Arrays.toString(result1));
+        List<Searchable> resultFruit = engine.search("Фрукты");
+        printResults(resultFruit);
 
         System.out.println("Поиск по строке овоищи : " );
-        Searchable[] result2 = engine.search("Овощи");
-        System.out.println(Arrays.toString(result2));
+        List<Searchable> resultVegetables = engine.search("Овощи");
+        printResults(resultVegetables);
 
         System.out.println("Поиск по строке чаи : " );
-        Searchable[] result3 = engine.search("Чаи");
-        System.out.println(Arrays.toString(result3));
+        List<Searchable> resultTea = engine.search("Чаи");
+        printResults(resultTea);
 
         System.out.println("Поиск по строке молочная продукция : " );
-        Searchable[] result4 = engine.search("Молочная продукция");
-        System.out.println(Arrays.toString(result4));
+        List<Searchable> resultDairyProducts = engine.search("Молочная продукция");
+        printResults(resultDairyProducts);
+
+        System.out.println("Поиск наиболее подходящего результата : ");
+        try {
+            Searchable bestTea = engine.findBest("Чай");
+            System.out.println("Лучший результат по запросу \"чай\" : " + bestTea.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка поиска : " + e.getMessage());
+        }
+        try {
+            Searchable bestFruit = engine.findBest("Кофе");
+            System.out.println("Лучший результат по запросу \"Фрукты\" : " + bestFruit.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка поиска : " + e.getMessage());
+        }
     }
 
-    private static void printResults(SearchEngine engine, String query) {
-        Searchable[] results = engine.search(query);
-        System.out.println(Arrays.toString(results));
+    private static void printResults(List<Searchable> results) {
+        if (results.isEmpty()) {
+            System.out.println("Результатов нет");
+            return;
+        }
+        for (Searchable s : results) {
+            System.out.println(s.getStringRepresentation());
+        }
     }
 }

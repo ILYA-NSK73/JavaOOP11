@@ -1,5 +1,7 @@
 package org.skypro.skyshop.product;
 
+import org.skypro.skyshop.product.seacrh.Searchable;
+
 public abstract class Product implements Searchable {
     protected final String name;
 

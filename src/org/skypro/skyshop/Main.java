@@ -3,11 +3,6 @@ package org.skypro.skyshop;
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
-import org.skypro.skyshop.product.Article;
-import org.skypro.skyshop.product.Searchable;
-import org.skypro.skyshop.product.SearchEngine;
-import org.skypro.skyshop.basket.ProductBasket;
-import org.skypro.skyshop.product.*;
 
 
 public class Main {
