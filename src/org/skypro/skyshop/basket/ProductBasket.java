@@ -1,22 +1,23 @@
 package org.skypro.skyshop.basket;
-
 import org.skypro.skyshop.product.Product;
-
+import java.util.*;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
 public class ProductBasket {
-    private final List<Product> products = new LinkedList<>();
+    private final Map<String, List<Product>> products = new HashMap<>();
 
     public void addProduct(Product product) {
-        products.add(product);
+        products.computeIfAbsent(product.getName(), k -> new LinkedList<>()).add(product);
     }
 
     public int getTotalPrice() {
         int total = 0;
-        for (Product product : products) {
-            total += product.getPrice();
+        for (List <Product> list  : products.values()) {
+            for (Product product : list) {
+                total += product.getPrice();
+            }
         }
         return total;
     }
@@ -28,11 +29,13 @@ public class ProductBasket {
         }
         int total = 0;
         int specialCount = 0;
-        for (Product product : products) {
-            System.out.println(product.toString());
-            total += product.getPrice();
-            if (product.isSpecial()) {
-                specialCount++;
+        for (List<Product> list : products.values()) {
+            for (Product product : list) {
+                System.out.println(product.toString());
+                total += product.getPrice();
+                if (product.isSpecial()) {
+                    specialCount++;
+                }
             }
         }
         System.out.println("Итого: " + total + " рублей");
@@ -40,12 +43,8 @@ public class ProductBasket {
     }
 
     public boolean containsProduct(String name) {
-        for (Product product : products) {
-            if (product.getName().equals(name)) {
-                return true;
-            }
-        }
-        return false;
+        List<Product> list = products.get(name);
+        return list != null && !list.isEmpty();
     }
 
     public void clear() {
@@ -53,15 +52,9 @@ public class ProductBasket {
     }
 
     public List<Product> removeByName(String name) {
-        List<Product> removed = new LinkedList<>();
-
-        Iterator<Product> iterator = products.iterator();
-        while (iterator.hasNext()) {
-            Product product = iterator.next();
-            if (product.getName().equals(name)) {
-                removed.add(product);
-                iterator.remove();
-            }
+        List<Product> removed = products.remove(name);
+        if (removed == null) {
+            return new LinkedList<>();
         }
         return removed;
     }
