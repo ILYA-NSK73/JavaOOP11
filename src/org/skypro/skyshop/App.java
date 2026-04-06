@@ -7,8 +7,9 @@ import org.skypro.skyshop.product.article.Article;
 import org.skypro.skyshop.product.exception.BestResultNotFound;
 import org.skypro.skyshop.product.seacrh.SearchEngine;
 import org.skypro.skyshop.product.seacrh.Searchable;
-import java.util.Arrays;
+
 import java.util.List;
+import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
@@ -86,7 +87,6 @@ public class App {
         Product cheese = new SimpleProduct("Сыр ", 255);
         Product tea = new SimpleProduct("Чай ", 170);
 
-        ProductBasket ProductBasket = new ProductBasket();
         basket.addProduct(apple);
         basket.addProduct(milk);
         basket.addProduct(cherry);
@@ -138,19 +138,19 @@ public class App {
         engine.add(article3);
 
         System.out.println("Поиск по строке фрукты : " );
-        List<Searchable> resultFruit = engine.search("Фрукты");
+        Map<String, Searchable> resultFruit = engine.search("Фрукты");
         printResults(resultFruit);
 
         System.out.println("Поиск по строке овоищи : " );
-        List<Searchable> resultVegetables = engine.search("Овощи");
+        Map<String, Searchable> resultVegetables = engine.search("Овощи");
         printResults(resultVegetables);
 
         System.out.println("Поиск по строке чаи : " );
-        List<Searchable> resultTea = engine.search("Чаи");
+        Map<String, Searchable> resultTea = engine.search("Чаи");
         printResults(resultTea);
 
         System.out.println("Поиск по строке молочная продукция : " );
-        List<Searchable> resultDairyProducts = engine.search("Молочная продукция");
+        Map<String, Searchable> resultDairyProducts = engine.search("Молочная продукция");
         printResults(resultDairyProducts);
 
         System.out.println("Поиск наиболее подходящего результата : ");
@@ -168,12 +168,12 @@ public class App {
         }
     }
 
-    private static void printResults(List<Searchable> results) {
+    private static void printResults(Map <String, Searchable> results) {
         if (results.isEmpty()) {
             System.out.println("Результатов нет");
             return;
         }
-        for (Searchable s : results) {
+        for (Searchable s : results.values()) {
             System.out.println(s.getStringRepresentation());
         }
     }
