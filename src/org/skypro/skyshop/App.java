@@ -10,6 +10,7 @@ import org.skypro.skyshop.product.seacrh.Searchable;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class App {
     public static void main(String[] args) {
@@ -138,19 +139,19 @@ public class App {
         engine.add(article3);
 
         System.out.println("Поиск по строке фрукты : " );
-        Map<String, Searchable> resultFruit = engine.search("Фрукты");
+        Set<Searchable> resultFruit = engine.search("Фрукты");
         printResults(resultFruit);
 
         System.out.println("Поиск по строке овоищи : " );
-        Map<String, Searchable> resultVegetables = engine.search("Овощи");
+        Set<Searchable> resultVegetables = engine.search("Овощи");
         printResults(resultVegetables);
 
         System.out.println("Поиск по строке чаи : " );
-        Map<String, Searchable> resultTea = engine.search("Чаи");
+        Set<Searchable> resultTea = engine.search("Чаи");
         printResults(resultTea);
 
         System.out.println("Поиск по строке молочная продукция : " );
-        Map<String, Searchable> resultDairyProducts = engine.search("Молочная продукция");
+        Set<Searchable> resultDairyProducts = engine.search("Молочная продукция");
         printResults(resultDairyProducts);
 
         System.out.println("Поиск наиболее подходящего результата : ");
@@ -168,12 +169,12 @@ public class App {
         }
     }
 
-    private static void printResults(Map <String, Searchable> results) {
+    private static void printResults(Set <Searchable> results) {
         if (results.isEmpty()) {
             System.out.println("Результатов нет");
             return;
         }
-        for (Searchable s : results.values()) {
+        for (Searchable s : results) {
             System.out.println(s.getStringRepresentation());
         }
     }
