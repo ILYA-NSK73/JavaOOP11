@@ -5,9 +5,12 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class SearchEngine {
-    private final List<Searchable> items = new LinkedList<>();
+    private final Set<Searchable> items = new HashSet<>();
 
     public SearchEngine() {
     }
@@ -16,8 +19,17 @@ public class SearchEngine {
         items.add(item);
     }
 
-    public Map<String, Searchable> search(String query) {
-        Map<String, Searchable> result = new TreeMap<>();
+    public Set<Searchable> search(String query) {
+        Set<Searchable> result = new TreeSet<>((a, b) -> {
+            String nameA = a.getName();
+            String nameB = b.getName();
+
+            int cmpLen = Integer.compare(nameB.length(), nameA.length());
+            if (cmpLen != 0) {
+                return cmpLen;
+            }
+            return nameA.compareTo(nameB);
+        });
 
         for (Searchable item : items) {
             if (item == null) {
@@ -25,7 +37,7 @@ public class SearchEngine {
             }
             String term = item.getSearchTerm();
             if (term != null && term.contains(query)) {
-                result.put(item.getName(), item);
+                result.add(item);
             }
         }
         return result;

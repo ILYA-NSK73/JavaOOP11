@@ -1,6 +1,9 @@
 package org.skypro.skyshop.product.article;
 
+import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.seacrh.Searchable;
+
+import java.util.Objects;
 
 public final class Article implements Searchable {
 
@@ -39,4 +42,18 @@ public final class Article implements Searchable {
     public String getName() {
         return title;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Article article = (Article) o;
+        return Objects.equals(title, article.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title);
+    }
+
 }
