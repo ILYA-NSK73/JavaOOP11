@@ -4,6 +4,9 @@ import java.util.*;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Collection;
 
 public class ProductBasket {
     private final Map<String, List<Product>> products = new HashMap<>();
@@ -13,13 +16,10 @@ public class ProductBasket {
     }
 
     public int getTotalPrice() {
-        int total = 0;
-        for (List <Product> list  : products.values()) {
-            for (Product product : list) {
-                total += product.getPrice();
-            }
-        }
-        return total;
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
     }
 
     public void printBasket() {
@@ -27,17 +27,13 @@ public class ProductBasket {
             System.out.println("В корзине пусто");
             return;
         }
-        int total = 0;
-        int specialCount = 0;
-        for (List<Product> list : products.values()) {
-            for (Product product : list) {
-                System.out.println(product.toString());
-                total += product.getPrice();
-                if (product.isSpecial()) {
-                    specialCount++;
-                }
-            }
-        }
+        products.values().stream()
+                .flatMap(Collection::stream)
+                .forEach(product -> System.out.println(product));
+
+        int total = getTotalPrice();
+        long specialCount = getTotalPrice();
+
         System.out.println("Итого: " + total + " рублей");
         System.out.println("Специальных товаров : " + specialCount);
     }
@@ -57,5 +53,12 @@ public class ProductBasket {
             return new LinkedList<>();
         }
         return removed;
+    }
+
+    private long getSpecialCount () {
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
     }
 }
