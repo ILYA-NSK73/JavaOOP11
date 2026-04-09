@@ -8,6 +8,7 @@ import java.util.TreeMap;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
     private final Set<Searchable> items = new HashSet<>();
@@ -20,27 +21,23 @@ public class SearchEngine {
     }
 
     public Set<Searchable> search(String query) {
-        Set<Searchable> result = new TreeSet<>((a, b) -> {
-            String nameA = a.getName();
-            String nameB = b.getName();
-
-            int cmpLen = Integer.compare(nameB.length(), nameA.length());
-            if (cmpLen != 0) {
-                return cmpLen;
-            }
-            return nameA.compareTo(nameB);
-        });
-
-        for (Searchable item : items) {
-            if (item == null) {
-                continue;
-            }
-            String term = item.getSearchTerm();
-            if (term != null && term.contains(query)) {
-                result.add(item);
-            }
-        }
-        return result;
+        return items.stream()
+                .filter(item -> item != null)
+                .filter(item -> {
+                    String term = item.getSearchTerm();
+                    return term != null && term.contains(query);
+                })
+                .collect(Collectors.toCollection(() -> new TreeSet<>(
+                        (a, b) -> {
+                            String nameA = a.getName();
+                            String nameB = b.getName();
+                            int cmpLen = Integer.compare(nameB.length(), nameA.length());
+                            if (cmpLen != 0) {
+                                return cmpLen;
+                            }
+                            return nameA.compareTo(nameB);
+                        }
+                )));
     }
 
     public Searchable findBest(String search) throws BestResultNotFound {
